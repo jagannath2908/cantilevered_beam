@@ -1,0 +1,18 @@
+{
+  "mode": "calibrated-interpolation",
+  "samples": 10,
+  "features": [
+    "frequency_hz"
+  ],
+  "targets": [
+    "constraint_force_n"
+  ],
+  "mae_n": 0.0,
+  "max_error_n": 0.0,
+  "notes": "Piecewise linear interpolation over user-provided calibration pairs.",
+  "calibration_source": "calibration_data.json",
+  "input_frequency_range_hz": [
+    8.2734,
+    701.78
+  ]
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cantilever Force Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+    <main class="shell">
+      <section class="hero card">
+        <div class="eyebrow">Frequency to force calibration</div>
+        <h1>Constraint force prediction for a cantilever beam</h1>
+        <p class="hero-copy">
+          Enter a frequency and get a calibrated force estimate immediately.
+          The model is trained from your measured points and uses fast piecewise
+          linear interpolation.
+        </p>
+        <div class="hero-stats" id="hero-stats"></div>
+      </section>
+
+      <section class="workspace">
+        <article class="card panel">
+          <div class="panel-head">
+            <h2>Input</h2>
+            <span class="pill">1 click</span>
+          </div>
+          <form id="beam-form" class="form">
+            <label>
+              Frequency (Hz)
+              <input type="number" name="frequency_hz" step="0.01" min="0.01" value="8.2734" required />
+            </label>
+            <div class="preset-row" id="presets"></div>
+            <button type="submit">Predict force</button>
+          </form>
+        </article>
+
+        <article class="card panel">
+          <div class="panel-head">
+            <h2>Output</h2>
+            <span class="pill success">Live</span>
+          </div>
+          <div id="error" class="error" hidden></div>
+          <div class="result-grid">
+            <div>
+              <div class="label">Frequency</div>
+              <div class="value" id="freq-value">-</div>
+            </div>
+            <div>
+              <div class="label">Constraint force</div>
+              <div class="value accent" id="force-value">-</div>
+            </div>
+            <div>
+              <div class="label">Model mode</div>
+              <div class="value small" id="mode-value">-</div>
+            </div>
+            <div>
+              <div class="label">Range</div>
+              <div class="value small" id="range-value">-</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="results-body">
+                <tr>
+                  <td colspan="2" class="placeholder">Submit a frequency to see the force output.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>Recent searches</h2>
+          <span class="pill muted">Last 5</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Frequency (Hz)</th>
+                <th>Constraint Force (N)</th>
+                <th>Mode</th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <tr>
+                <td colspan="3" class="placeholder">Your submitted frequencies will appear here.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>Model snapshot</h2>
+          <span class="pill muted">Auto-loaded</span>
+        </div>
+        <pre id="metrics">Loading model information...</pre>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
